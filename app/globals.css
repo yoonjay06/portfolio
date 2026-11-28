@@ -1,0 +1,123 @@
+/* 레이아웃·타이포는 toctoce.github.io/resume 스타일, 프로젝트는 카드형 */
+:root {
+  --bg: #ffffff; --fg: #333333; --muted: #777777; --line: #cccccc; --link: #333333;
+  --card: #f7f7f7; --card-fg: #15181c; --card-muted: rgba(21, 24, 28, 0.6);
+  --icon-bg: #333333; --icon-fg: #ffffff;
+}
+:root[data-theme='dark'] {
+  --bg: #121212; --fg: #e4e4e4; --muted: #9a9a9a; --line: #444444; --link: #e4e4e4;
+  --card: #1c1c1e; --card-fg: #f0f0f0; --card-muted: rgba(240, 240, 240, 0.6);
+  --icon-bg: #e4e4e4; --icon-fg: #121212;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: Roboto, 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  line-height: 1.5; font-size: 16px;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+p { margin: 0 0 7.5px; }
+
+.wrap { max-width: 1170px; margin: 0 auto; padding: 56px 15px 96px; position: relative; }
+.theme-toggle {
+  position: absolute; top: 16px; right: 15px; background: none; border: 1px solid var(--line);
+  color: var(--muted); border-radius: 6px; padding: 3px 10px; cursor: pointer; font-size: 13px;
+  font-family: inherit;
+}
+
+/* 헤더: 이름/직함 왼쪽, 아이콘+연락처 오른쪽 */
+header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
+h1 { font-size: 40px; font-weight: 500; line-height: 48px; margin: 24px 0 1px; }
+.subtitle { font-size: 20px; font-weight: 300; line-height: 24px; margin: 0; }
+.contact { text-align: right; }
+.icons { display: flex; gap: 12px; justify-content: flex-end; margin-bottom: 14px; }
+.icon {
+  width: 54px; height: 54px; border-radius: 50%; background: var(--icon-bg); color: var(--icon-fg);
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 500; font-size: 18px;
+}
+.icon { border: 3px solid var(--icon-bg); transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+.icon:hover, .icon:focus-visible { text-decoration: none; background: transparent; color: var(--icon-bg); transform: scale(1.1); }
+.icon svg { width: 28px; height: 28px; fill: currentColor; }
+.contact p { margin: 0 0 6px; font-size: 15px; }
+.contact b { font-weight: 500; }
+
+/* 섹션 제목: 가운데 정렬 + 점선 */
+section { margin-top: 56px; }
+section > h3 {
+  font-size: 30px; font-weight: 300; line-height: 36px; text-align: center;
+  margin: 0 0 40px; padding-bottom: 10px; border-bottom: 1.6px dashed var(--line);
+}
+
+/* 왼쪽 정보 / 오른쪽 내용 2단 */
+.row2 { display: grid; grid-template-columns: 3fr 9fr; gap: 30px; margin-bottom: 32px; }
+.det h4 { font-size: 25px; font-weight: 500; line-height: 30px; margin: 0 0 1px; }
+.det p { margin: 0 0 3px; }
+.det b { font-weight: 500; }
+.meta { color: var(--muted); }
+.row2 ul { margin: 0; padding-left: 20px; }
+.row2 li { line-height: 24px; margin-bottom: 2px; }
+.row2 li b { font-weight: 500; }
+
+/* About */
+.about { display: grid; grid-template-columns: 3fr 9fr; gap: 30px; align-items: center; }
+.about.no-photo { grid-template-columns: 1fr; }
+.profile-img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; margin: 0 auto; display: block; border: 1px solid var(--line); box-shadow: 0 0 0 6px var(--bg), 0 0 0 7px var(--line), 0 8px 24px rgba(0, 0, 0, 0.14); }
+
+/* 프로젝트 카드 */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 24px;
+  background: var(--card); color: var(--card-fg);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+a.card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+.thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.thumb-ph { display: flex; align-items: center; justify-content: center; padding: 16px; text-align: center; }
+.thumb-ph span { color: #fff; font-weight: 700; font-size: 20px; line-height: 1.3; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
+.card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+.card-date { font-size: 12px; font-weight: 600; line-height: 16px; color: var(--card-muted); margin: 0; }
+.card-title { font-size: 18px; font-weight: 700; line-height: 28px; margin: 4px 0 0; }
+.card-sum { font-size: 14px; line-height: 1.7; color: var(--card-muted); margin: 8px 0 16px; }
+.card-role { color: var(--card-muted); }
+.card-stack { font-size: 13px; line-height: 1.5; color: var(--card-muted); margin: auto 0 0; }
+
+/* 상세 페이지 */
+.back { display: inline-block; margin: 24px 0 20px; color: var(--muted); }
+.case h1 { margin-top: 0; }
+.case .case-sec { margin: 32px 0 0; }
+.case .case-sec h2 { font-size: 22px; font-weight: 500; margin: 0 0 6px; }
+.stack { margin-top: 32px; color: var(--muted); }
+.stack b { color: var(--fg); font-weight: 500; }
+
+footer { margin-top: 72px; color: var(--muted); font-size: 14px; text-align: center; }
+
+@media (max-width: 900px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .cards { grid-template-columns: 1fr; }
+  .row2, .about { grid-template-columns: 1fr; gap: 8px; }
+  header.top { flex-direction: column; }
+  .contact { text-align: left; }
+  .icons { justify-content: flex-start; }
+  h1 { font-size: 32px; line-height: 40px; }
+  .det h4 { font-size: 22px; }
+}
+
+/* ---- 프로젝트 카드/상세 보강 ---- */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { background: var(--card); border-radius: 999px; padding: 2px 12px; font-size: 14px; color: var(--card-fg); }
+.card-role { font-size: 13px; font-weight: 500; color: var(--card-fg); margin: 0 0 10px; }
+.card-sum { margin: 8px 0 8px; }
+.case-hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 24px; display: block; margin: 20px 0 24px; }
+.case-summary { font-size: 18px; line-height: 1.7; margin: 0 0 8px; }
+.case-sec { margin-top: 40px; }
+.case-sec h2 { font-size: 22px; font-weight: 500; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1.6px dashed var(--line); }
+.case-sec ul { margin: 0; padding-left: 20px; }
+.case-sec li { line-height: 1.7; margin-bottom: 8px; }
+.case-sec li b { font-weight: 500; }
+
+.case-sec ul.sub { margin: 6px 0 4px; padding-left: 18px; list-style: circle; }
+.case-sec ul.sub li { margin-bottom: 3px; font-size: 15px; color: var(--card-fg); }
