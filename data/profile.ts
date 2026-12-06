@@ -39,6 +39,15 @@ export const profile: Profile = {
         '4호선톤 — \'오등급\' 개발(전형 DB·서술 분석 모델 등 백엔드·데이터)',
       ],
     },
+    {
+      name: 'PRIDE (백엔드 스터디)',
+      role: '개설 · 운영 · 진행',
+      period: '2026.07 ~',
+      desc: [
+        '백엔드 스터디를 직접 개설해 4인(진행자 1명, 참여자 3명)으로 운영',
+        'Python·Git부터 Django/DRF, API 명세, Docker·배포까지 16주 커리큘럼 설계',
+      ],
+    },
   ],
   awards: [
     {
